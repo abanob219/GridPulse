@@ -1,0 +1,265 @@
+{
+  "project": "GridPulse",
+  "data": {
+    "source": "deterministic synthetic scenario; not real utility data",
+    "days": 365,
+    "seed": 42,
+    "hours": 8760,
+    "injected_anomalies": 53,
+    "anomaly_rate_parameter": 0.006
+  },
+  "features": [
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "weekend",
+    "year_sin",
+    "year_cos",
+    "temp_forecast_c",
+    "heating_degree",
+    "cooling_degree",
+    "lag_24h",
+    "lag_48h",
+    "lag_168h",
+    "lag_336h",
+    "previous_week_mean"
+  ],
+  "protocol": {
+    "issue_time": "midnight UTC; forecasts the next 24 hourly targets",
+    "model": "HistGradientBoostingRegressor, absolute-error loss",
+    "split": {
+      "train": {
+        "hours": 4920,
+        "first": "2024-01-15T00:00:00+00:00",
+        "last": "2024-08-06T23:00:00+00:00"
+      },
+      "calibration": {
+        "hours": 1752,
+        "first": "2024-08-07T00:00:00+00:00",
+        "last": "2024-10-18T23:00:00+00:00"
+      },
+      "test": {
+        "hours": 1752,
+        "first": "2024-10-19T00:00:00+00:00",
+        "last": "2024-12-30T23:00:00+00:00"
+      }
+    },
+    "uses_future_actual_demand": false,
+    "anomaly_labels_used_for_fit": false,
+    "calibration_source": "held-out chronological calibration block only"
+  },
+  "forecast_metrics_all": {
+    "boosted_model": {
+      "mae_mw": 2.48125,
+      "rmse_mw": 3.55744,
+      "wape_pct": 3.47656,
+      "bias_mw": -1.45376
+    },
+    "daily_naive": {
+      "mae_mw": 3.68619,
+      "rmse_mw": 5.15469,
+      "wape_pct": 5.16485,
+      "bias_mw": -0.20157
+    },
+    "weekly_naive": {
+      "mae_mw": 2.89736,
+      "rmse_mw": 4.32268,
+      "wape_pct": 4.05959,
+      "bias_mw": -0.99954
+    },
+    "daily_weekly_blend": {
+      "mae_mw": 2.69956,
+      "rmse_mw": 3.90109,
+      "wape_pct": 3.78244,
+      "bias_mw": -0.60055
+    }
+  },
+  "forecast_metrics_clean_targets": {
+    "boosted_model": {
+      "mae_mw": 2.34928,
+      "rmse_mw": 3.03567,
+      "wape_pct": 3.29143,
+      "bias_mw": -1.45403
+    },
+    "daily_naive": {
+      "mae_mw": 3.56122,
+      "rmse_mw": 4.8086,
+      "wape_pct": 4.9894,
+      "bias_mw": -0.20154
+    },
+    "weekly_naive": {
+      "mae_mw": 2.76981,
+      "rmse_mw": 3.91439,
+      "wape_pct": 3.8806,
+      "bias_mw": -1.00067
+    },
+    "daily_weekly_blend": {
+      "mae_mw": 2.56956,
+      "rmse_mw": 3.4345,
+      "wape_pct": 3.60004,
+      "bias_mw": -0.6011
+    }
+  },
+  "best_naive_baseline": "daily_weekly_blend",
+  "relative_mae_improvement_vs_best_naive_pct": 8.0869,
+  "intervals": {
+    "nominal_coverage": 0.9,
+    "calibration_radius_mw": 5.14706,
+    "observed_test_coverage": 0.89783,
+    "observed_clean_test_coverage": 0.9035,
+    "mean_interval_width_mw": 10.29413,
+    "method": "split conformal absolute residual quantile; no time-series coverage guarantee"
+  },
+  "anomaly_detection": {
+    "calibration_upper_tail": 0.01,
+    "alert_threshold_mw": 9.1807,
+    "method": "post-observation absolute forecast residual threshold",
+    "true_positive": 11,
+    "false_positive": 11,
+    "true_negative": 1730,
+    "false_negative": 0,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.66667
+  },
+  "hourly_error": [
+    {
+      "hour_utc": 0,
+      "model_mae_mw": 2.76696,
+      "daily_naive_mae_mw": 4.18477
+    },
+    {
+      "hour_utc": 1,
+      "model_mae_mw": 2.34222,
+      "daily_naive_mae_mw": 3.51574
+    },
+    {
+      "hour_utc": 2,
+      "model_mae_mw": 2.35946,
+      "daily_naive_mae_mw": 3.5877
+    },
+    {
+      "hour_utc": 3,
+      "model_mae_mw": 2.27996,
+      "daily_naive_mae_mw": 3.54397
+    },
+    {
+      "hour_utc": 4,
+      "model_mae_mw": 3.07226,
+      "daily_naive_mae_mw": 4.66851
+    },
+    {
+      "hour_utc": 5,
+      "model_mae_mw": 2.39093,
+      "daily_naive_mae_mw": 3.52052
+    },
+    {
+      "hour_utc": 6,
+      "model_mae_mw": 2.65502,
+      "daily_naive_mae_mw": 3.65529
+    },
+    {
+      "hour_utc": 7,
+      "model_mae_mw": 2.88543,
+      "daily_naive_mae_mw": 4.17562
+    },
+    {
+      "hour_utc": 8,
+      "model_mae_mw": 2.40102,
+      "daily_naive_mae_mw": 3.37722
+    },
+    {
+      "hour_utc": 9,
+      "model_mae_mw": 2.31696,
+      "daily_naive_mae_mw": 3.27514
+    },
+    {
+      "hour_utc": 10,
+      "model_mae_mw": 2.26552,
+      "daily_naive_mae_mw": 3.41597
+    },
+    {
+      "hour_utc": 11,
+      "model_mae_mw": 2.08627,
+      "daily_naive_mae_mw": 3.23345
+    },
+    {
+      "hour_utc": 12,
+      "model_mae_mw": 1.96165,
+      "daily_naive_mae_mw": 3.22015
+    },
+    {
+      "hour_utc": 13,
+      "model_mae_mw": 2.56531,
+      "daily_naive_mae_mw": 4.06074
+    },
+    {
+      "hour_utc": 14,
+      "model_mae_mw": 2.15511,
+      "daily_naive_mae_mw": 3.23521
+    },
+    {
+      "hour_utc": 15,
+      "model_mae_mw": 2.4738,
+      "daily_naive_mae_mw": 3.80158
+    },
+    {
+      "hour_utc": 16,
+      "model_mae_mw": 2.24871,
+      "daily_naive_mae_mw": 3.30833
+    },
+    {
+      "hour_utc": 17,
+      "model_mae_mw": 2.42307,
+      "daily_naive_mae_mw": 3.44585
+    },
+    {
+      "hour_utc": 18,
+      "model_mae_mw": 2.31645,
+      "daily_naive_mae_mw": 3.83596
+    },
+    {
+      "hour_utc": 19,
+      "model_mae_mw": 2.40219,
+      "daily_naive_mae_mw": 3.41119
+    },
+    {
+      "hour_utc": 20,
+      "model_mae_mw": 2.76994,
+      "daily_naive_mae_mw": 3.93807
+    },
+    {
+      "hour_utc": 21,
+      "model_mae_mw": 2.83644,
+      "daily_naive_mae_mw": 4.02756
+    },
+    {
+      "hour_utc": 22,
+      "model_mae_mw": 2.9997,
+      "daily_naive_mae_mw": 4.36453
+    },
+    {
+      "hour_utc": 23,
+      "model_mae_mw": 2.57547,
+      "daily_naive_mae_mw": 3.66555
+    }
+  ],
+  "group_sensitivity": [
+    {
+      "group": "historical_load",
+      "permuted_mae_mw": 4.33336,
+      "mae_increase_mw": 1.85211
+    },
+    {
+      "group": "calendar",
+      "permuted_mae_mw": 3.16131,
+      "mae_increase_mw": 0.68006
+    },
+    {
+      "group": "weather",
+      "permuted_mae_mw": 2.92272,
+      "mae_increase_mw": 0.44147
+    }
+  ]
+}

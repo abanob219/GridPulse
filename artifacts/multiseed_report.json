@@ -1,0 +1,64 @@
+{
+  "description": "fixed forecasting protocol repeated across distinct synthetic scenario seeds",
+  "days_per_scenario": 365,
+  "anomaly_rate_parameter": 0.006,
+  "runs": [
+    {
+      "seed": 17,
+      "test_hours": 1752,
+      "model_mae_mw": 2.6927,
+      "best_naive_baseline": "daily_weekly_blend",
+      "relative_mae_improvement_pct": 11.4508,
+      "interval_coverage": 0.80137,
+      "alert_precision": 0.2766,
+      "alert_recall": 1.0
+    },
+    {
+      "seed": 42,
+      "test_hours": 1752,
+      "model_mae_mw": 2.48125,
+      "best_naive_baseline": "daily_weekly_blend",
+      "relative_mae_improvement_pct": 8.0869,
+      "interval_coverage": 0.89783,
+      "alert_precision": 0.5,
+      "alert_recall": 1.0
+    },
+    {
+      "seed": 99,
+      "test_hours": 1752,
+      "model_mae_mw": 2.79288,
+      "best_naive_baseline": "daily_weekly_blend",
+      "relative_mae_improvement_pct": 10.6987,
+      "interval_coverage": 0.85674,
+      "alert_precision": 0.64286,
+      "alert_recall": 1.0
+    }
+  ],
+  "aggregate": {
+    "model_mae_mw": {
+      "mean": 2.65561,
+      "min": 2.48125,
+      "max": 2.79288
+    },
+    "relative_mae_improvement_pct": {
+      "mean": 10.0788,
+      "min": 8.0869,
+      "max": 11.4508
+    },
+    "interval_coverage": {
+      "mean": 0.85198,
+      "min": 0.80137,
+      "max": 0.89783
+    },
+    "alert_precision": {
+      "mean": 0.47315,
+      "min": 0.2766,
+      "max": 0.64286
+    },
+    "alert_recall": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    }
+  }
+}
