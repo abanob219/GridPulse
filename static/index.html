@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>GridPulse | Demand Intelligence Lab</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">ϟ</span><span>Grid<span class="mint">Pulse</span></span></div>
+    <div class="mode"><span class="dot"></span> OFFLINE SIMULATION</div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">FORECASTING &amp; ANOMALY WORKBENCH</p>
+        <h1>Operational demand,<br><span>one day ahead.</span></h1>
+        <p class="subtitle">Explore a reproducible synthetic-load backtest. Compare boosted forecasts against seasonal reference models, inspect calibrated intervals, and investigate measured residuals.</p>
+      </div>
+      <div class="hero-settings">
+        <label for="target-date">Held-out target day · UTC</label>
+        <select id="target-date" disabled><option>Loading model…</option></select>
+        <p class="muted tiny" id="issue-time">Training the deterministic demo</p>
+      </div>
+    </section>
+    <div class="notice" role="status" id="status-message">Preparing the experiment. This normally takes a few seconds on first launch.</div>
+    <section class="metrics" aria-label="Held-out evaluation summary">
+      <article class="metric"><p>MODEL MAE <span>TEST</span></p><h2 id="metric-mae">—</h2><small>Absolute hourly error</small></article>
+      <article class="metric"><p>VS BEST BASELINE <span>TEST</span></p><h2 id="metric-gain">—</h2><small id="baseline-caption">Seasonal-naive references</small></article>
+      <article class="metric"><p>INTERVAL COVERAGE <span>TEST</span></p><h2 id="metric-coverage">—</h2><small id="coverage-caption">Nominal vs observed</small></article>
+      <article class="metric"><p>ANOMALY RECALL <span>TEST</span></p><h2 id="metric-recall">—</h2><small id="anomaly-caption">Post-observation residual alerts</small></article>
+    </section>
+    <section class="panel chart-panel">
+      <div class="panel-head">
+        <div><p class="eyebrow">ROLLING DAY-AHEAD · 24 HOURS</p><h2>Demand forecast</h2></div>
+        <div class="badge" id="day-badge">—</div>
+      </div>
+      <div class="legend" aria-label="Chart legend">
+        <span><i class="legend-key actual"></i> Observed</span>
+        <span><i class="legend-key model"></i> Boosted</span>
+        <span><i class="legend-key naive"></i> Daily naive</span>
+        <span><i class="legend-key band"></i> Calibrated interval</span>
+        <span><i class="legend-key alert"></i> Residual alert</span>
+      </div>
+      <div class="chart-wrap"><svg id="forecast-chart" role="img" aria-label="Hourly load forecast versus observations" viewBox="0 0 920 390" preserveAspectRatio="xMidYMid meet"></svg></div>
+      <p class="chart-foot">Forecasts are issued at midnight UTC. Observations and residual alerts are available <strong>only afterward</strong>. Data is synthetic, not a live grid feed.</p>
+    </section>
+    <div class="two-column">
+      <section class="panel"><div class="panel-head"><div><p class="eyebrow">MODEL COMPARISON</p><h2>Final holdout</h2></div></div>
+        <div id="comparison" class="comparison"></div><p class="muted tiny">Lower MAE is better. All observations, including injected anomalies.</p>
+      </section>
+      <section class="panel"><div class="panel-head"><div><p class="eyebrow">DIAGNOSTIC</p><h2>Group sensitivity</h2></div></div>
+        <div id="sensitivity" class="comparison"></div><p class="muted tiny">Increase in MAE after day-block permutation of a feature group. Descriptive only; not a causal attribution.</p>
+      </section>
+    </div>
+    <section class="panel">
+      <div class="panel-head"><div><p class="eyebrow">HOURLY AUDIT</p><h2>Observed vs predicted</h2></div><p class="muted" id="audit-summary">—</p></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Hour UTC</th><th>Observed MW</th><th>Predicted MW</th><th>Interval MW</th><th>Residual MW</th><th>Alert</th><th>Injected label</th></tr></thead>
+        <tbody id="audit-table"></tbody>
+      </table></div>
+    </section>
+    <section class="panel method-panel">
+      <p class="eyebrow">EXPERIMENT PROTOCOL</p><h2>What this demo can—and cannot—show</h2>
+      <div class="timeline" id="split-timeline"></div>
+      <p>Historical loads enter features only after a 24-hour lag; observed weather at the target hour is excluded. The model is frozen after training; intervals and alert thresholds use the chronological calibration block, then the final holdout is scored once.</p>
+      <p class="muted">Forecast weather is simulated from noisy synthetic observations, not an operational feed. Intervals target a nominal marginal coverage level, but autocorrelation and drift violate standard exchangeability assumptions. Injected anomalies approximate isolated measurement excursions and do not establish field detection performance.</p>
+      <a href="/docs">Interactive API documentation ↗</a>
+    </section>
+  </main>
+  <footer>GRIDPULSE · AI-assisted educational engineering prototype · No utility records, external APIs, or tracking.</footer>
+</body>
+</html>
