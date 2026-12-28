@@ -1,0 +1,17 @@
+# Template for a standalone repository. Not active inside a project subfolder.
+name: GridPulse checks
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python -m gridpulse benchmark --out /tmp/gridpulse-benchmark
+      - run: python -m gridpulse stress --seeds 17 42 99 --out /tmp/gridpulse-stress
+      - run: node --check static/app.js
